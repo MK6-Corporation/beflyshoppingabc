@@ -19,20 +19,20 @@ const CONFIG = {
 /* Pacotes — dados das cotações Orinter (valores por pessoa = total do casal / 2) */
 const PACKAGES = {
   bahia: {
-    title: 'Iberostar Waves Bahia — 6 dias All Inclusive',
-    pricePerPerson: 'R$ 5.990,38',
-    priceCouple: 'R$ 11.980,76',
-    travelDate: '10 de março de 2027',
-    perPersonOptionLabel: '1 pessoa – R$ 5.990,38',
-    coupleOptionLabel: '2 pessoas (casal) – R$ 11.980,76',
+    title: 'Iberostar Waves Bahia — 8 dias All Inclusive',
+    pricePerPerson: 'R$ 7.766,92',
+    priceCouple: 'R$ 15.533,84',
+    travelDate: '23 de março de 2027',
+    perPersonOptionLabel: '1 pessoa – R$ 7.766,92',
+    coupleOptionLabel: '2 pessoas (casal) – R$ 15.533,84',
   },
   europa: {
-    title: 'Viva a Europa — de Paris a Roma',
-    pricePerPerson: 'R$ 14.782,16',
-    priceCouple: 'R$ 29.564,31',
-    travelDate: '9 de outubro de 2027',
-    perPersonOptionLabel: '1 pessoa – R$ 14.782,16',
-    coupleOptionLabel: '2 pessoas (casal) – R$ 29.564,31',
+    title: 'Paris e Itália — de Paris a Roma',
+    pricePerPerson: 'R$ 14.842,83',
+    priceCouple: 'R$ 29.685,66',
+    travelDate: '27 de março de 2027',
+    perPersonOptionLabel: '1 pessoa – R$ 14.842,83',
+    coupleOptionLabel: '2 pessoas (casal) – R$ 29.685,66',
   },
 };
 
@@ -241,7 +241,9 @@ function initRouteLoop() {
     $('[data-now-city]', now).textContent = d.city;
     $('[data-now-days]', now).textContent = d.days;
     $('[data-now-note]', now).textContent = d.note;
-    if (nowImg.getAttribute('src') !== d.img) nowImg.src = d.img;
+    const img = d.img || 'assets/bus.png';
+    nowImg.classList.toggle('is-icon', !d.img);
+    if (nowImg.getAttribute('src') !== img) nowImg.src = img;
     now.classList.remove('is-swap'); void now.offsetWidth; now.classList.add('is-swap');
     days.forEach((li) => li.classList.toggle('is-current', li.dataset.stops.split(' ').includes(String(i))));
   }

@@ -426,6 +426,7 @@ em { font-style: normal; }
   border: 1px solid rgb(255 255 255 / .14); box-shadow: 0 20px 40px -20px rgb(0 0 0 / .6);
 }
 .route__now-img { width: 4rem; height: 4rem; border-radius: .8rem; object-fit: cover; }
+.route__now-img.is-icon { object-fit: contain; padding: .7rem; background: var(--accent, oklch(0.72 0.17 50)); }
 .route__now-text { display: grid; gap: .1rem; min-width: 0; }
 .route__now-tag { font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .route__now-text strong { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.1; }
@@ -648,3 +649,20 @@ html.js .reveal-up.is-in .media-frame { clip-path: inset(0 0 0 0 round 1.6rem); 
   .split .w-in { transform: none; }
   .flight__plane { offset-distance: 100%; }
 }
+
+/* ===== Destaques do roteiro ===== */
+.sights { padding: 0 1.5rem 2rem; }
+@media (min-width: 768px) { .sights { padding: 0 2.5rem 2.5rem; } }
+.sights .eyebrow--primary { margin: 0 0 1rem; }
+.sights__list { list-style: none; margin: 0; padding: 0 0 .5rem; display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.sights__list::-webkit-scrollbar { display: none; }
+@media (min-width: 640px) { .sights__list { grid-auto-columns: 34%; } }
+@media (min-width: 1024px) { .sights__list { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; row-gap: 1.6rem; } }
+.sights__card { scroll-snap-align: start; display: flex; flex-direction: column; gap: .2rem; }
+.sights__card figure { margin: 0 0 .5rem; aspect-ratio: 4 / 3; border-radius: 1rem; overflow: hidden; box-shadow: 0 10px 24px -14px oklch(26.97% .0818 301.7 / .45); }
+.sights__card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.sights__card:hover img { transform: scale(1.08); }
+.sights__card b { font-family: var(--font-display); font-size: 1rem; color: var(--fg); line-height: 1.2; }
+.sights__card span { font-size: .8125rem; color: var(--muted); line-height: 1.35; }
+.sights__card figure { position: relative; }
+.sights__card figcaption { position: absolute; left: .55rem; top: .55rem; padding: .2rem .55rem; border-radius: 999px; font-size: .625rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: oklch(26.97% .0818 301.7 / .62); backdrop-filter: blur(6px); }
